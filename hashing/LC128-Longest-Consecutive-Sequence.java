@@ -13,7 +13,9 @@
 //    The reverse conversion, Integer to int, is called unboxing.
 //
 // Submitted solution:
-HashSet<Integer> set = new HashSet<>();
+class Solution {
+    public int longestConsecutive(int[] nums) {
+        HashSet<Integer> set = new HashSet<>();
         for(int n : nums) {
             set.add(n);
         }
@@ -33,3 +35,5 @@ HashSet<Integer> set = new HashSet<>();
             }
         }
         return max;
+    }
+}
