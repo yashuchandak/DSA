@@ -1,4 +1,6 @@
 class Solution {
+
+    // Approach 1: Sorting + HashMap frequency counting.
     public List<List<Integer>> threeSum(int[] nums) {
         Arrays.sort(nums);
         Map<Integer, Integer> map = new HashMap<>();
@@ -19,11 +21,9 @@ class Solution {
         }
         return triplets.stream().toList();  
     }
-}
 
-// Approach 2: Sorting + Two Pointers
-class Solution {
-    public List<List<Integer>> threeSum(int[] nums) {
+    // Approach 2: Sorting + Two Pointers.
+    public List<List<Integer>> threeSum1(int[] nums) {
         Arrays.sort(nums);
         
         Set<List<Integer>> triplets = new HashSet<>();
