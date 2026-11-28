@@ -9,12 +9,14 @@
 //
 //    Why: Arrays inherit Object's implementations, which compare object identity.
 //
-// 3. Fix: Convert the sorted char[] into a String. 
+// 3. Fix: Convert the sorted char[] into a String.
 //    String overrides Object's equals() and hashCode() to compare contents;
 //    so matching anagrams share a key.
 //
 // Submitted solution:
-HashMap<String, List<String>> map = new HashMap<>();
+class Solution {
+    public List<List<String>> groupAnagrams(String[] strs) {
+        HashMap<String, List<String>> map = new HashMap<>();
         for (String s : strs) {
             char[] temp = s.toCharArray();
             Arrays.sort(temp);
@@ -28,6 +30,8 @@ HashMap<String, List<String>> map = new HashMap<>();
             }
         }
         return map.values().stream().toList();
+    }
+}
 
 // Possible improvement (not applied to your solution):
 // computeIfAbsent() can create the list only when the key is missing, then
