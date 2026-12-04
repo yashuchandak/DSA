@@ -22,4 +22,42 @@ class Solution {
         }
         return min;
     }
+
+    /*
+     * Alternative, cleaner way to handle the minimum:
+     * - Initialize min to Integer.MAX_VALUE.
+     * - Update min only when a valid window is found.
+     * - After processing all windows, return 0 if min was never updated.
+     *
+     * This avoids the special early return inside the loop and separates
+     * window processing from the "no valid subarray" result handling.
+     *
+     * public int minSubArrayLen1(int target, int[] nums) {
+     *     int i = 0;
+     *     int j = 0;
+     *     int sum = 0;
+     *     int min = Integer.MAX_VALUE;
+     *
+     *     while (j < nums.length) {
+     *         while (j < nums.length && sum < target) {
+     *             sum += nums[j];
+     *             j++;
+     *         }
+     *
+     *         while (sum - nums[i] >= target) {
+     *             sum -= nums[i];
+     *             i++;
+     *         }
+     *
+     *         if (sum >= target) {
+     *             min = Math.min(min, j - i);
+     *         }
+     *
+     *         sum -= nums[i];
+     *         i++;
+     *     }
+     *
+     *     return min == Integer.MAX_VALUE ? 0 : min;
+     * }
+     */
 }
