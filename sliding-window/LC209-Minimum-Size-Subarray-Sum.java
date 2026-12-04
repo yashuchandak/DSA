@@ -24,10 +24,7 @@ class Solution {
     }
 
     /*
-     * Alternative, cleaner way to handle the minimum:
-     * - Initialize min to Integer.MAX_VALUE.
-     * - Update min only when a valid window is found.
-     * - After processing all windows, return 0 if min was never updated.
+     * Alternative, cleaner way,
      *
      * This avoids the special early return inside the loop and separates
      * window processing from the "no valid subarray" result handling.
